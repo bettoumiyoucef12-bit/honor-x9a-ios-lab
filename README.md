@@ -2,7 +2,11 @@
 
 Experimental Honor X9a evaluation build based on [iDroid](https://github.com/tiann/iDroid), upstream snapshot 1f530508f9319c1b3fc4b79989d5eb96613895c3.
 
-**Status: build preparation; not tested on an Honor X9a. This is not an iPhone 15 Pro Max firmware port or a replacement for MagicOS.**
+**Status: APK build and automated host checks passed on 19 December 2026; not tested on an Honor X9a. This is not an iPhone 15 Pro Max firmware port or a replacement for MagicOS.**
+
+[Download the built APK package](https://github.com/bettoumiyoucef12-bit/honor-x9a-ios-lab/actions/runs/50459440218/artifacts/17298344568) · [Build and test results](https://github.com/bettoumiyoucef12-bit/honor-x9a-ios-lab/actions/runs/50459440218)
+
+The ZIP contains `X9a-iOS-Lab-acd0d53.apk`, its SHA-256 checksum, the prepared source archive and the build patch. Extract the ZIP and install the APK on the phone. The GitHub artifact expires on 19 March 2027. The build check does not verify boot or GPU support on physical hardware.
 
 ## What changes
 
