@@ -2,11 +2,13 @@
 
 Experimental Honor X9a evaluation build based on [iDroid](https://github.com/tiann/iDroid), upstream snapshot 1f530508f9319c1b3fc4b79989d5eb96613895c3.
 
-**Status: APK build and automated host checks passed on 19 December 2026; not tested on an Honor X9a. This is not an iPhone 15 Pro Max firmware port or a replacement for MagicOS.**
+**Status: startup failure reported on an Honor X9a on 19 December 2026. The app shows “iOS did not start”; the cause is not diagnosed. APK compilation and automated host checks passed, but this is not a working, device-validated build.**
 
-[Download the built APK package](https://github.com/bettoumiyoucef12-bit/honor-x9a-ios-lab/actions/runs/50459440218/artifacts/17298344568) · [Build and test results](https://github.com/bettoumiyoucef12-bit/honor-x9a-ios-lab/actions/runs/50459440218)
+**Firmware target: iPhone 14.** The appearance and display changes do not turn it into an iPhone 15 Pro Max firmware port. It runs as an Android app and does not replace MagicOS.
 
-The ZIP contains `X9a-iOS-Lab-acd0d53.apk`, its SHA-256 checksum, the prepared source archive and the build patch. Extract the ZIP and install the APK on the phone. The GitHub artifact expires on 19 March 2027. The build check does not verify boot or GPU support on physical hardware.
+[Experimental APK package — startup failure reported](https://github.com/bettoumiyoucef12-bit/honor-x9a-ios-lab/actions/runs/50459440218/artifacts/17298344568) · [Build and test results](https://github.com/bettoumiyoucef12-bit/honor-x9a-ios-lab/actions/runs/50459440218)
+
+The ZIP contains `X9a-iOS-Lab-acd0d53.apk`, its SHA-256 checksum, the prepared source archive and the build patch. The GitHub artifact expires on 19 March 2027. The build check does not verify boot or GPU support on physical hardware.
 
 ## What changes
 
@@ -25,6 +27,12 @@ Run **Actions → X9a APK → Run workflow**. The workflow builds guest componen
 For local builds, use the requirements in [docs/building.md](docs/building.md), run `python3 scripts/prepare-x9a.py` once, then follow the component build sequence in the workflow. Set `VERSION_NAME=0.1-x9a-experimental` and an integer `VERSION_CODE` when building from a source archive.
 
 The build uses a generated development signing key. Future independently generated builds may require uninstalling this app (losing its app data) unless a stable private signing key is configured. Do not uninstall the official app to install this separate package.
+
+## Reported startup failure
+
+The supplied setup screen confirms a verified firmware download and shows extraction in progress at 49%; that screenshot does not establish completed preparation. A separate screen reports “iOS did not start” and names `files/ikernel.log`. Neither screen identifies the cause. Do not infer that graphics support is fixed or that the firmware target is the cause of the failure.
+
+To collect evidence, long-press the **X9a iOS Lab** icon in the Android launcher, choose **Settings → Feedback and diagnostics → Share logs**, and save the ZIP. This shortcut opens app settings without starting iOS. The archive includes available startup, GPU and firmware-preparation logs and a bounded previous-boot log. **Logs as text** in the same section provides an editable, smaller alternative. Review logs before sharing; they can contain device details and file names. Keep the app data until diagnostics have been saved.
 
 ## Device validation still required
 
